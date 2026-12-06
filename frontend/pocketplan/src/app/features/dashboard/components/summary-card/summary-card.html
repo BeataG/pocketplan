@@ -1,0 +1,11 @@
+<article
+  class="summary-card"
+  [class.summary-card--income]="variant() === 'income'"
+  [class.summary-card--expense]="variant() === 'expense'"
+  [class.summary-card--balance]="variant() === 'balance'"
+>
+  <h2 class="summary-card__title">{{ title() }}</h2>
+  <p class="summary-card__amount">
+    {{ amount() / 100 | currency: 'PLN' : 'symbol' : '1.2-2' : 'pl-PL' }}
+  </p>
+</article>

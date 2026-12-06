@@ -1,0 +1,25 @@
+<nav class="month-navigator" aria-label="Monthly summary navigation">
+  <button
+    class="month-navigator__button"
+    type="button"
+    aria-label="Previous month"
+    [disabled]="previousMonth() === null"
+    (click)="navigate(-1)"
+  >
+    <span aria-hidden="true">‹</span>
+  </button>
+
+  <time class="month-navigator__label" [attr.datetime]="month() + '-01'">
+    {{ monthLabel() }}
+  </time>
+
+  <button
+    class="month-navigator__button"
+    type="button"
+    aria-label="Next month"
+    [disabled]="nextMonth() === null"
+    (click)="navigate(1)"
+  >
+    <span aria-hidden="true">›</span>
+  </button>
+</nav>

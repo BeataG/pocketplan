@@ -1,0 +1,31 @@
+<section class="dashboard-page" aria-labelledby="dashboard-title">
+  <p class="eyebrow">Your finances, in one place</p>
+  <h1 id="dashboard-title">Dashboard</h1>
+
+  <app-month-navigator
+    class="month-navigator"
+    [month]="dashboardService.selectedMonth()"
+    (monthChange)="dashboardService.setSelectedMonth($event)"
+  />
+
+  <section class="summary-section" aria-labelledby="summary-title">
+    <h2 id="summary-title">Monthly overview</h2>
+    <div class="summary-grid">
+      <app-summary-card
+        title="Income"
+        [amount]="dashboardService.summary().income"
+        variant="income"
+      />
+      <app-summary-card
+        title="Expenses"
+        [amount]="dashboardService.summary().expenses"
+        variant="expense"
+      />
+      <app-summary-card
+        title="Balance"
+        [amount]="dashboardService.summary().balance"
+        variant="balance"
+      />
+    </div>
+  </section>
+</section>
