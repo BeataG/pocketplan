@@ -1,0 +1,32 @@
+@if (transactions().length === 0) {
+  <p class="empty-state">There are no transactions for this month yet.</p>
+} @else {
+  <ul class="transaction-list">
+    @for (transaction of transactions(); track transaction.id) {
+      <li class="transaction-row" [class.transaction-row--income]="transaction.type === 'income'" [class.transaction-row--expense]="transaction.type === 'expense'">
+        <div class="transaction-copy">
+          <h3 class="transaction-description">{{ transaction.description }}</h3>
+          <div class="transaction-details">
+            <span class="transaction-type">
+              @if (transaction.type === 'income') {
+                Income
+              } @else {
+                Expense
+              }
+            </span>
+            <time class="transaction-date" [attr.datetime]="transaction.date">
+              {{ formatDate(transaction.date) }}
+            </time>
+            <span class="transaction-category-slot" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <p class="transaction-amount">
+          <span aria-hidden="true">{{ transaction.type === 'income' ? '+' : '−' }}</span>
+          <span class="visually-hidden">{{ transaction.type === 'income' ? 'Income: ' : 'Expense: ' }}</span>
+          {{ transaction.amount / 100 | currency: 'PLN' : 'symbol' : '1.2-2' : 'pl-PL' }}
+        </p>
+      </li>
+    }
+  </ul>
+}

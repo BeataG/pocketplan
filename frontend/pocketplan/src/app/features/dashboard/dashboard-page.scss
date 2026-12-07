@@ -27,7 +27,18 @@ h1 {
   margin-top: 32px;
 }
 
+.transactions-section {
+  margin-top: 36px;
+}
+
 .summary-section h2 {
+  margin: 0 0 16px;
+  color: var(--color-text);
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+
+.transactions-section h2 {
   margin: 0 0 16px;
   color: var(--color-text);
   font-size: 1.1rem;

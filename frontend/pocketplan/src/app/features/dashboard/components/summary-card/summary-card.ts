@@ -1,8 +1,5 @@
-import { CurrencyPipe, registerLocaleData } from '@angular/common';
-import polishLocale from '@angular/common/locales/pl';
+import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-
-registerLocaleData(polishLocale, 'pl-PL');
 
 export type SummaryCardVariant = 'income' | 'expense' | 'balance';
 

@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { DashboardService } from './dashboard.service';
+import { mockTransactions } from './data/mock-transactions';
 
 describe('DashboardService', () => {
   let service: DashboardService;
@@ -32,6 +33,31 @@ describe('DashboardService', () => {
     service.setSelectedMonth('2026-10');
 
     expect(service.transactions()).toEqual([]);
+  });
+
+  it('exposes transactions sorted by date in descending order', () => {
+    expect(service.sortedTransactions().map(({ id }) => id)).toEqual([
+      'transaction-4',
+      'transaction-3',
+      'transaction-2',
+      'transaction-1',
+    ]);
+  });
+
+  it('updates sorted transactions when the selected month changes', () => {
+    expect(service.sortedTransactions()).toHaveLength(4);
+
+    service.setSelectedMonth('2026-10');
+
+    expect(service.sortedTransactions()).toEqual([]);
+  });
+
+  it('does not modify the source transactions when sorting', () => {
+    const originalTransactions = structuredClone(mockTransactions);
+
+    service.sortedTransactions();
+
+    expect(mockTransactions).toEqual(originalTransactions);
   });
 
   it('updates the summary to include only the selected month transactions', () => {
