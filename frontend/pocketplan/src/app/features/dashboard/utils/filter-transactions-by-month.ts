@@ -1,5 +1,5 @@
 import { YearMonth } from "../../../core/models/year-month";
-import { Transaction } from "../models/transaction";
+import { Transaction } from "../../../core/models/transaction";
 
 export function filterTransactionsByMonth(
   transactions: readonly Transaction[],

@@ -1,4 +1,4 @@
-import { TransactionType, type Transaction } from '../models/transaction';
+import { TransactionType, type Transaction } from '../../../core/models/transaction';
 import { calculateSummary } from './calculate-summary';
 
 describe('calculateSummary', () => {

@@ -1,7 +1,7 @@
 import { CurrencyPipe, registerLocaleData } from '@angular/common';
 
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import type { Transaction } from '../../models/transaction';
+import type { Transaction } from '../../../core/models/transaction';
 
 
 

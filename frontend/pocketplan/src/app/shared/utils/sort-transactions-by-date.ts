@@ -1,4 +1,4 @@
-import { Transaction } from "../models/transaction";
+import type { Transaction } from '../../core/models/transaction';
 
 export function sortTransactionsByDate(
   transactions: readonly Transaction[],

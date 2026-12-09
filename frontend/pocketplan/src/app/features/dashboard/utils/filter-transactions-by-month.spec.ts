@@ -1,4 +1,4 @@
-import { Transaction, TransactionType } from "../models/transaction";
+import { Transaction, TransactionType } from "../../../core/models/transaction";
 import { filterTransactionsByMonth } from "./filter-transactions-by-month";
 import { parseYearMonth } from "../../../core/utils/parse-year-month";
 

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { DashboardService } from './dashboard.service';
-import { mockTransactions } from './data/mock-transactions';
+import { mockTransactions } from '../../core/data/mock-transactions';
 
 describe('DashboardService', () => {
   let service: DashboardService;
@@ -28,15 +28,22 @@ describe('DashboardService', () => {
   });
 
   it('updates the transactions when the selected month changes', () => {
-    expect(service.transactions()).toHaveLength(4);
+    expect(service.transactions()).toHaveLength(7);
 
     service.setSelectedMonth('2026-10');
 
-    expect(service.transactions()).toEqual([]);
+    expect(service.transactions().map(({ id }) => id)).toEqual([
+      'transaction-5',
+      'transaction-6',
+      'transaction-7',
+    ]);
   });
 
   it('exposes transactions sorted by date in descending order', () => {
     expect(service.sortedTransactions().map(({ id }) => id)).toEqual([
+      'transaction-10',
+      'transaction-9',
+      'transaction-8',
       'transaction-4',
       'transaction-3',
       'transaction-2',
@@ -45,11 +52,15 @@ describe('DashboardService', () => {
   });
 
   it('updates sorted transactions when the selected month changes', () => {
-    expect(service.sortedTransactions()).toHaveLength(4);
+    expect(service.sortedTransactions()).toHaveLength(7);
 
     service.setSelectedMonth('2026-10');
 
-    expect(service.sortedTransactions()).toEqual([]);
+    expect(service.sortedTransactions().map(({ id }) => id)).toEqual([
+      'transaction-7',
+      'transaction-6',
+      'transaction-5',
+    ]);
   });
 
   it('does not modify the source transactions when sorting', () => {
@@ -63,16 +74,16 @@ describe('DashboardService', () => {
   it('updates the summary to include only the selected month transactions', () => {
     expect(service.summary()).toEqual({
       income: 532500,
-      expenses: 24950,
-      balance: 507550,
+      expenses: 43949,
+      balance: 488551,
     });
 
     service.setSelectedMonth('2026-10');
 
     expect(service.summary()).toEqual({
-      income: 0,
-      expenses: 0,
-      balance: 0,
+      income: 8500,
+      expenses: 19399,
+      balance: -10899,
     });
   });
 
@@ -80,11 +91,11 @@ describe('DashboardService', () => {
     expect(service.setSelectedMonth('2026-11')).toBe(true);
 
     expect(service.selectedMonth()).toBe('2026-11');
-    expect(service.transactions()).toHaveLength(4);
+    expect(service.transactions()).toHaveLength(7);
     expect(service.summary()).toEqual({
       income: 532500,
-      expenses: 24950,
-      balance: 507550,
+      expenses: 43949,
+      balance: 488551,
     });
   });
 });

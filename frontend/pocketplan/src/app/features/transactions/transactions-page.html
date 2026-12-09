@@ -1,0 +1,9 @@
+<section class="transactions-page" aria-labelledby="transactions-title">
+  <p class="eyebrow">Your finances, in one place</p>
+  <h1 id="transactions-title">Transactions</h1>
+
+  <app-transaction-history
+    class="transaction-history"
+    [monthlyTransactions]="transactionsService.monthlyTransactions"
+  />
+</section>

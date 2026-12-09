@@ -8,5 +8,12 @@ export const routes: Routes = [
         (module) => module.DashboardPage,
       ),
   },
+  {
+    path: 'transactions',
+    loadComponent: () =>
+      import('./features/transactions/transactions-page').then(
+        (module) => module.TransactionsPage,
+      ),
+  },
   { path: '**', redirectTo: '' },
 ];

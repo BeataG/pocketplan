@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { MonthNavigatorComponent } from './components/month-navigator/month-navigator';
 import { SummaryCardComponent } from './components/summary-card/summary-card';
-import { TransactionListComponent } from './components/transaction-list/transaction-list';
+import { TransactionListComponent } from '../../shared/components/transaction-list/transaction-list';
 import { DashboardService } from './dashboard.service';
 
 @Component({

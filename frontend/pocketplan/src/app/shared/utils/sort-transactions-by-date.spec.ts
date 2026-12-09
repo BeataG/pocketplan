@@ -1,4 +1,4 @@
-import { Transaction, TransactionType } from "../models/transaction";
+import { TransactionType, type Transaction } from '../../core/models/transaction';
 import { sortTransactionsByDate } from "./sort-transactions-by-date";
 
 describe('sortTransactionsByDate', () => {

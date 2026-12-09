@@ -1,11 +1,11 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { parseYearMonth } from '../../core/utils/parse-year-month';
 import type { YearMonth } from '../../core/models/year-month';
-import { mockTransactions } from './data/mock-transactions';
-import type { Transaction } from './models/transaction';
+import { mockTransactions } from '../../core/data/mock-transactions';
+import type { Transaction } from '../../core/models/transaction';
 import { calculateSummary } from './utils/calculate-summary';
 import { filterTransactionsByMonth } from './utils/filter-transactions-by-month';
-import { sortTransactionsByDate } from './utils/sort-transactions-by-date';
+import { sortTransactionsByDate } from '../../shared/utils/sort-transactions-by-date';
 
 function getInitialMonth(): YearMonth {
   const month = parseYearMonth('2026-11');

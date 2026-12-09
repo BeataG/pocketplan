@@ -1,0 +1,12 @@
+@if (monthlyTransactions().length === 0) {
+  <p class="empty-state">There are no transactions to display.</p>
+} @else {
+  <div class="history-list">
+    @for (group of monthlyTransactions(); track group.month) {
+      <section class="month-group" [attr.aria-labelledby]="'month-' + group.month">
+        <h2 class="month-heading" [id]="'month-' + group.month">{{ formatMonth(group.month) }}</h2>
+        <app-transaction-list [transactions]="group.transactions" />
+      </section>
+    }
+  </div>
+}

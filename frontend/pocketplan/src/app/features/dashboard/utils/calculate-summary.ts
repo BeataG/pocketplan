@@ -1,4 +1,4 @@
-import { Transaction, TransactionType } from '../models/transaction';
+import { Transaction, TransactionType } from '../../../core/models/transaction';
 
 export interface TransactionSummary {
   /** Total income in integer grosze. */
